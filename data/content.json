@@ -1,0 +1,115 @@
+{
+  "hero": {
+    "tn": "YUKTI",
+    "tag": "युक्तिः प्रगतेः मार्गः",
+    "h1": "TEAM",
+    "h2": "YUKTI",
+    "desc": "We build bold, functional, and beautiful solutions. This is our official hackathon showcase — crafted with passion, late nights, and endless coffee."
+  },
+  "proj": {
+    "title": "What We Built",
+    "desc": "A cutting-edge solution designed to solve real problems with elegant technology. Built in 48 hours, powered by passion."
+  },
+  "feat": [
+    {
+      "icon": "ic-zap",
+      "title": "Lightning Fast",
+      "text": "Optimized for performance from the ground up. Every millisecond matters.",
+      "link": "#"
+    },
+    {
+      "icon": "ic-shield",
+      "title": "Secure by Design",
+      "text": "Security-first architecture ensures your data stays safe and private.",
+      "link": "#"
+    },
+    {
+      "icon": "ic-layers",
+      "title": "Beautiful UX",
+      "text": "Crafted with obsessive attention to detail — every pixel intentional.",
+      "link": "#"
+    },
+    {
+      "icon": "ic-globe",
+      "title": "Fully Scalable",
+      "text": "Cloud-native and ready to scale from zero to millions of users.",
+      "link": "#"
+    }
+  ],
+  "ach": [
+    {
+      "icon": "ic-trophy",
+      "title": "Best Overall Project",
+      "event": "HackFest 2025",
+      "desc": "Awarded first place among 120+ teams for innovation and execution.",
+      "ribbon": "1st Place"
+    },
+    {
+      "icon": "ic-star",
+      "title": "Best UI/UX Design",
+      "event": "HackFest 2025",
+      "desc": "Recognized for outstanding user experience and visual design.",
+      "ribbon": "Winner"
+    },
+    {
+      "icon": "ic-award",
+      "title": "Most Innovative Idea",
+      "event": "HackFest 2025",
+      "desc": "Selected as the most creative and impactful solution of the hackathon.",
+      "ribbon": "Special Award"
+    }
+  ],
+  "team": [
+    {
+      "name": "Krishna Prasad Khamrai",
+      "role": "Team Lead & Backend Dev",
+      "bio": "Designs scalable backend systems while leading the team with clear vision and execution strategy. Ensures seamless integration, performance optimization, and efficient project delivery.",
+      "skills": ["Node.js", "C", "C++", "Python"],
+      "img": null,
+      "gh": "#",
+      "li": "#"
+    },
+    {
+      "name": "Dibbyan Ghosh",
+      "role": "Frontend Dev & Hardware",
+      "bio": "Builds intuitive, responsive user interfaces and bridges the gap between software and hardware components. Focuses on user experience while ensuring smooth device-level interactions.",
+      "skills": ["HTML", "CSS", "JS"],
+      "img": null,
+      "gh": "#",
+      "li": "#"
+    },
+    {
+      "name": "Arunabha Mishra",
+      "role": "Database & Security",
+      "bio": "Manages structured data systems with a strong focus on security, integrity, and performance. Implements robust protection mechanisms to safeguard sensitive information.",
+      "skills": ["Python", "MongoDB", "AWS"],
+      "img": null,
+      "gh": "#",
+      "li": "#"
+    },
+    {
+      "name": "Sanchita Maity",
+      "role": "R&D & External",
+      "bio": "Handles research insights while managing external communication and collaborations. Crafts impactful presentations and delivers clear, confident speeches to represent the team.",
+      "skills": ["Research", "Prototyping"],
+      "img": null,
+      "gh": "#",
+      "li": "#"
+    },
+    {
+      "name": "Nayan Mondal",
+      "role": "R&D & Hardware",
+      "bio": "Explores innovative solutions by combining research with practical hardware implementation. Drives experimentation to develop efficient and cutting-edge system designs.",
+      "skills": ["Research", "Prototyping"],
+      "img": null,
+      "gh": "#",
+      "li": "#"
+    }
+  ],
+  "links": {
+    "gh": "#",
+    "demo": "#",
+    "dp": "#"
+  },
+  "tech": ["C", "C++", "Node.js", "Python", "MongoDB", "HTML", "CSS", "JS", "AWS", "REST API"]
+}

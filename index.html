@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Team YUKTI — Hackathon Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- SVG ICON DEFS -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 4H17l-1 7a5 5 0 0 1-10 0L7 4z"/><path d="M5 9H3a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h3"/><path d="M19 9h2a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1h-3"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="ic-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M12 8V2"/><path d="M9 2h6"/><path d="M12 14v0"/></symbol>
+  <symbol id="ic-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="ic-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16.5 7.5h.01"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="ic-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="ic-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+  <symbol id="ic-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="ic-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="ic-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+</svg>
+
+
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="ibr tl"></div><div class="ibr tr"></div>
+  <div class="ibr bl"></div><div class="ibr br"></div>
+  <div class="iswp"></div><div class="iswp"></div>
+  <div class="intro-c">
+    <img src="logo2.png" alt="Team YUKTI Logo" class="intro-logo-img"/>
+    <div class="intro-wordmark">TEAM YUKTI</div>
+    <p class="intro-tag">TEAM SHOWCASE &nbsp;·&nbsp;</p>
+    <div class="intro-pbar-wrap"><div class="intro-pbar"></div></div>
+    <p class="intro-stat" id="istat">Initializing...</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <img src="logo2.png" alt="Team YUKTI Logo" class="nav-logo-img"/>
+    <span class="nav-logo-text">YUKTI</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Project</a></li>
+    <li><a href="#achievements">Journey</a></li>
+    <li><a href="#tech">Stack</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#links">Links</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMNav(this)">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-tag" id="heroTag">
+      <svg width="8" height="8"><use href="#ic-dot"/></svg>
+      <span id="heroTagText">युक्‍तिः प्रगतेः मार्गः</span>
+    </div>
+    <div class="hero-logo-wrap">
+        <img src="logo2.png" alt="Team YUKTI Logo" class="hero-logo-img" id="heroLogo"/>
+    </div>
+    <h1 class="hero-title">
+      <span class="w1" id="heroTitle1">TEAM</span>
+      <span class="w2" id="heroTitle2">YUKTI</span>
+    </h1>
+    <p class="hero-desc" id="heroDesc">We build bold, functional, and beautiful solutions. This is our official hackathon showcase — crafted with passion, late nights, and endless coffee.</p>
+    <div class="hero-btns">
+      <a href="#features" class="btn-p">Explore Project <svg width="14" height="14"><use href="#ic-chevron-right"/></svg></a>
+      <a href="#team" class="btn-s"><svg width="14" height="14"><use href="#ic-users"/></svg> Meet the Team</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box reveal"><span class="stat-num" data-count="100+">0</span><span class="stat-label">+ Hours</span></div>
+      <div class="stat-box reveal"><span class="stat-num" data-count="5">0</span><span class="stat-label">Members</span></div>
+     
+      <div class="stat-box reveal"><span class="stat-num" data-count="100">0</span><span class="stat-label">% Effort</span></div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>TEAM YUKTI</span><span class="ac">✦</span><span>Hackathons</span><span class="ac">✦</span>
+      <span>Innovation</span><span class="ac">✦</span><span>Build Fast</span><span class="ac">✦</span>
+      <span>Ship It</span><span class="ac">✦</span><span>Dream Big</span><span class="ac">✦</span>
+      <span>TEAM YUKTI</span><span class="ac">✦</span><span>Projects</span><span class="ac">✦</span>
+      <span>Innovation</span><span class="ac">✦</span><span>Creative</span><span class="ac">✦</span>
+      <span>Ship It</span><span class="ac">✦</span><span>Dream Big</span><span class="ac">✦</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="project-shell reveal" id="projectShell">
+      <div class="project-shell-head">
+        <p class="slabel"><svg width="12" height="12"><use href="#ic-code"/></svg> 01 — Project</p>
+        <h2 class="stitle" id="projectTitle">What We Built</h2>
+        <p class="ssub" id="projectDesc">A cutting-edge solution designed to solve real problems with elegant technology. Built in 48 hours, powered by passion.</p>
+        <div class="project-note">
+          <svg width="14" height="14"><use href="#ic-rocket"/></svg>
+          <span>Open any card to view its demo</span>
+        </div>
+      </div>
+      <div class="features-grid" id="featuresGrid"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <p class="slabel reveal"><svg width="12" height="12"><use href="#ic-trophy"/></svg> 02 — Journey</p>
+    <h2 class="stitle reveal">Our Journey</h2>
+    <p class="ssub reveal">Milestones, experiments, and progress earned along the way.</p>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TECH -->
+  <section id="tech">
+    <p class="slabel reveal"><svg width="12" height="12"><use href="#ic-cpu"/></svg> 03 — Stack</p>
+    <h2 class="stitle reveal">Tech Stack</h2>
+    <p class="ssub reveal">The tools and technologies powering our solution.</p>
+    <div class="tech-list" id="techList"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEAM -->
+  <section id="team">
+    <p class="slabel reveal"><svg width="12" height="12"><use href="#ic-users"/></svg> 04 — Team</p>
+    <h2 class="stitle reveal">Meet Team YUKTI</h2>
+    <p class="ssub reveal">The brilliant minds behind the madness. Tap any card for full profile.</p>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LINKS -->
+  <section id="links">
+    <p class="slabel reveal"><svg width="12" height="12"><use href="#ic-link"/></svg> 05 — Links</p>
+    <h2 class="stitle reveal">Find Us Here</h2>
+    <p class="ssub reveal">Check out our repository and live demo.</p>
+    <div class="links-row">
+      <a href="#" class="lcard" id="githubLink" target="_blank">
+        <div class="licon"><svg width="18" height="18"><use href="#ic-github"/></svg></div>
+        <div><div class="llabel">Source Code</div><div class="ltitle">GitHub Repository</div></div>
+      </a>
+      <a href="#" class="lcard" id="demoLink" target="_blank">
+        <div class="licon"><svg width="18" height="18"><use href="#ic-rocket"/></svg></div>
+        <div><div class="llabel">Live Project</div><div class="ltitle">View Demo</div></div>
+      </a>
+      <a href="#" class="lcard" id="devpostLink" target="_blank">
+        <div class="licon"><svg width="18" height="18"><use href="#ic-instagram"/></svg></div>
+        <div><div class="llabel">Social Media</div><div class="ltitle">Instagram Page</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <img class="footer-logo" src="logo2.png" alt="Yukti Logo"/>
+   <p>Built with precision by <span style="color:var(--accent)">Team YUKTI</span> — Hackathon 2025</p>
+    <p style="margin-top:0.5rem;font-size:0.6rem;color:#0d1117;">Ctrl+Shift+A</p>
+  </footer>
+
+</main>
+
+<!-- MEMBER POPUP -->
+<div id="mmodal">
+  <div class="mpop">
+    <div class="ptbar"></div>
+    <button class="pclose" onclick="closePopup()"><svg width="14" height="14"><use href="#ic-close"/></svg></button>
+    <!-- Rectangular photo area at top -->
+    <div class="pimgw" id="pimgw"></div>
+    <div class="pbody">
+      <div class="phdr">
+        <div class="pname" id="pname"></div>
+        <div class="prole" id="prole"></div>
+        <div class="pteam-label">Work in team as</div>
+        <div class="pskills" id="pskills"></div>
+        <div class="pquip" id="pquip"></div>
+      </div>
+      <div class="pdiv"></div>
+      <div class="pbio" id="pbio"></div>
+      <div class="psoc" id="psoc"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="aov">
+  <div id="ap">
+    <div class="ahdr">
+      <div class="atitle" style="display:flex;align-items:center;gap:0.6rem;"><svg width="16" height="16" style="color:var(--accent)"><use href="#ic-settings"/></svg> Admin Panel</div>
+      <button class="aclose" onclick="closeAdmin()"><svg width="14" height="14"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="atabs">
+      <button class="atab active" onclick="swTab('hero')">Hero</button>
+      <button class="atab" onclick="swTab('feat')">Features</button>
+      <button class="atab" onclick="swTab('ach')">Journey</button>
+      <button class="atab" onclick="swTab('team')">Team</button>
+      <button class="atab" onclick="swTab('links')">Links</button>
+      <button class="atab" onclick="swTab('tech')">Tech</button>
+    </div>
+    <div id="adminStatus" class="admin-status info">Checking shared content status...</div>
+    <div class="asec active" id="tab-hero">
+      <div class="frow"><div class="fg"><label>Team Name</label><input id="a-tn" placeholder="Team YUKTI"/></div><div class="fg"><label>Event Tag</label><input id="a-tag"/></div></div>
+      <div class="frow"><div class="fg"><label>Hero Line 1</label><input id="a-h1"/></div><div class="fg"><label>Hero Line 2</label><input id="a-h2"/></div></div>
+      <div class="fg"><label>Description</label><textarea id="a-desc" rows="3"></textarea></div>
+      <div class="alsav"><span>Changes publish to shared site data</span><button class="abtn" data-admin-save onclick="saveHero()">Save Hero</button></div>
+    </div>
+    <div class="asec" id="tab-feat">
+      <div class="fg"><label>Project Title</label><input id="a-pt"/></div>
+      <div class="fg"><label>Project Desc</label><textarea id="a-pd" rows="3"></textarea></div>
+      <div style="border-top:1px solid var(--border);margin:1.5rem 0;padding-top:1.5rem;"><p style="font-size:0.72rem;color:var(--muted);margin-bottom:1rem;">Project Cards</p><div id="featList"></div><button class="abtn sec" onclick="addFeat()" style="margin-top:0.8rem;">+ Add Project Card</button></div>
+      <div class="alsav"><span>Project changes publish for all visitors</span><button class="abtn" data-admin-save onclick="saveFeat()">Save</button></div>
+    </div>
+    <div class="asec" id="tab-ach">
+      <div id="achList"></div>
+      <button class="abtn sec" onclick="addAch()" style="margin-top:0.8rem;">+ Add Achievement</button>
+      <div class="alsav"><span>Journey edits publish for everyone</span><button class="abtn" data-admin-save onclick="saveAch()">Save</button></div>
+    </div>
+    <div class="asec" id="tab-team">
+      <div id="teamList"></div>
+      <button class="abtn sec" onclick="addMember()" style="margin-top:0.8rem;">+ Add Member</button>
+      <div class="alsav"><span>Team edits publish through shared storage</span><button class="abtn" data-admin-save onclick="saveTeam()">Save</button></div>
+    </div>
+    <div class="asec" id="tab-links">
+      <div class="fg"><label>GitHub URL</label><input id="a-gh" placeholder="https://github.com/code-yukti"/></div>
+      <div class="fg"><label>Demo URL</label><input id="a-demo" placeholder="https://..."/></div>
+      <div class="fg"><label>Instagram URL</label><input id="a-dp" placeholder="https://instagram.com/..."/></div>
+      <div class="alsav"><span>Links publish site-wide</span><button class="abtn" data-admin-save onclick="saveLinks()">Save</button></div>
+    </div>
+    <div class="asec" id="tab-tech">
+      <div class="fg"><label>Tech Stack (comma separated)</label><textarea id="a-tech" rows="3"></textarea></div>
+      <div class="alsav"><span>Tech changes publish for all visitors</span><button class="abtn" data-admin-save onclick="saveTech()">Save</button></div>
+    </div>
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
